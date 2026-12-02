@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Narra 公共 API 历史（含直接提交来源）",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": false,
+  "properties": {
+    "added": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/definitions/entry"
+      }
+    },
+    "changes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/entry"
+          },
+          {
+            "type": "object",
+            "required": [
+              "description"
+            ]
+          }
+        ]
+      }
+    },
+    "deprecated": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/definitions/entry"
+      }
+    }
+  },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pr-url": {
+          "type": "string",
+          "pattern": "^https://[^/?# ]+/[^?# ]+/pull/[1-9][0-9]*$"
+        },
+        "commit-url": {
+          "type": "string",
+          "pattern": "^https://[^/?# ]+/[^?# ]+/commit/([a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"
+        },
+        "breaking-changes-header": {
+          "type": "string",
+          "minLength": 3
+        },
+        "description": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "pr-url"
+          ]
+        },
+        {
+          "required": [
+            "commit-url"
+          ]
+        }
+      ]
+    }
+  }
+}
